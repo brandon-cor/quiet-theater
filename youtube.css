@@ -1,0 +1,98 @@
+/* YouTube can keep Home visible after the URL has changed to another page. */
+html:not([data-quiet-theater-disabled]) :is(ytd-browse[page-subtype="home"], #home-page-skeleton),
+html[data-quiet-theater="home"] ytd-page-manager > ytd-browse[role="main"]:not([page-subtype])
+:is(ytd-rich-grid-renderer, ytd-two-column-browse-results-renderer) {
+  display: none !important;
+}
+
+/* Recommendations can be to the right or inline under the player. */
+html[data-quiet-theater="watch"] :is(ytd-watch-flexy, ytd-watch-grid) :is(
+  #related,
+  #related-chips-slot,
+  .related-chips-slot-wrapper,
+  ytd-watch-next-secondary-results-renderer,
+  .ytd-watch-next-secondary-results-renderer,
+  ytd-watch-next-feed-fallback-renderer,
+  ytd-rich-grid-renderer
+) {
+  display: none !important;
+}
+
+/* Collapse the empty rail, keeping actual watch panels available. */
+html[data-quiet-theater="watch"] :is(ytd-watch-flexy, ytd-watch-grid)
+#columns > #secondary:not(:has(
+  #playlist:not([hidden]),
+  ytd-playlist-panel-renderer:not([hidden]),
+  #chat:not([hidden]),
+  ytd-live-chat-frame:not([hidden]),
+  ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"],
+  ytd-watch-metadata:not([hidden]),
+  ytd-comments:not([hidden])
+)) {
+  display: none !important;
+}
+
+/* Use one centered column beneath the full-width player. */
+html[data-quiet-theater="watch"] {
+  --quiet-theater-content-width: 800px;
+}
+
+html[data-quiet-theater="watch"] :is(ytd-watch-flexy, ytd-watch-grid):not([fullscreen])
+#columns {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(12px, 3vw, 32px) !important;
+}
+
+/* Keep the details accessible in the Theater variant that hides the page below. */
+html[data-quiet-theater="watch"] ytd-app:has(
+  ytd-watch-flexy[theater][i-max-theater-mode]:not([hidden], [fullscreen])
+) {
+  overflow-y: auto !important;
+}
+
+html[data-quiet-theater="watch"] ytd-watch-flexy[theater][i-max-theater-mode]:not([fullscreen])
+:is(#columns, #single-column-container):not([hidden]):has(ytd-watch-metadata, ytd-comments) {
+  display: flex !important;
+}
+
+html[data-quiet-theater="watch"] ytd-watch-flexy[theater][i-max-theater-mode]:not([fullscreen])
+#movie_player .ytp-fullscreen-grid {
+  display: none !important;
+}
+
+html[data-quiet-theater="watch"] :is(ytd-watch-flexy, ytd-watch-grid):not([fullscreen])
+#columns > #primary {
+  box-sizing: border-box !important;
+  flex: 0 1 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: var(--quiet-theater-content-width) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+html[data-quiet-theater="watch"] ytd-watch-grid:is([theater], [full-bleed-player]):not([fullscreen])
+#columns:has(> #secondary :is(ytd-watch-metadata, ytd-comments):not([hidden]))
+> #primary:not(:has(#movie_player, ytd-watch-metadata, ytd-comments)) {
+  display: none !important;
+}
+
+/* Some layouts put the video's own comments or description in the rail. */
+html[data-quiet-theater="watch"] :is(ytd-watch-flexy, ytd-watch-grid):not([fullscreen])
+#columns:has(> #secondary :is(ytd-watch-metadata, ytd-comments):not([hidden])) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html[data-quiet-theater="watch"] :is(ytd-watch-flexy, ytd-watch-grid):not([fullscreen])
+#columns > #secondary:has(:is(ytd-watch-metadata, ytd-comments):not([hidden])) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: var(--quiet-theater-content-width) !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}

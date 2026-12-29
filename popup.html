@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Quiet Theater</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <img src="icons/theater-128.png" alt="" width="42" height="42">
+        <div>
+          <h1>Quiet Theater</h1>
+          <p>For YouTube</p>
+        </div>
+      </header>
+
+      <label class="control" data-state="loading">
+        <span class="control-copy">
+          <span class="control-name" id="focus-label">Focus mode</span>
+          <span class="control-status" id="focus-status" role="status">Loading settings…</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="focus-enabled" role="switch" aria-labelledby="focus-label" disabled>
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+      <p id="save-error" class="error" role="alert" hidden></p>
+
+      <ul class="features" aria-label="Focus mode features">
+        <li><span class="feature-icon icon-feed" aria-hidden="true"></span> Open YouTube on Subscriptions</li>
+        <li><span class="feature-icon icon-suggestions" aria-hidden="true"></span> Hide suggested videos</li>
+        <li><span class="feature-icon icon-theater" aria-hidden="true"></span> Open videos in Theater mode</li>
+      </ul>
+    </main>
+  </body>
+</html>

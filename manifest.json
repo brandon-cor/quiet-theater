@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Quiet Theater",
+  "version": "1.1.0",
+  "description": "Open YouTube on Subscriptions, hide suggested videos, and watch in Theater mode.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/theater-16.png",
+    "32": "icons/theater-32.png",
+    "48": "icons/theater-48.png",
+    "128": "icons/theater-128.png"
+  },
+  "action": {
+    "default_title": "Quiet Theater",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/theater-16.png",
+      "32": "icons/theater-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["youtube.css"],
+      "js": ["youtube.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
